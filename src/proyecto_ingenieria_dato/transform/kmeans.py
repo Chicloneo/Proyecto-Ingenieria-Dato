@@ -173,7 +173,7 @@ def main():
     IMG_PATH.mkdir(exist_ok=True)
 
     df = pd.read_excel(DATA_PATH / "datos_validados.xlsx")
-    df.drop(columns="nombre", inplace=True)
+    df = df.drop(columns=["nombre", "url_foto_materiales"])
     df = encode(df)
 
     X = df.values
@@ -204,7 +204,7 @@ def main():
 
     print(f"Número de clusters: {N_CLUSTERS}")
     print("Medicamentos por cluster: ")
-    print(df_cluster["cluster"].value_counts())
+    print(df_cluster["cluster"].value_counts().sort_index())
 
 if __name__ == "__main__":
     main()

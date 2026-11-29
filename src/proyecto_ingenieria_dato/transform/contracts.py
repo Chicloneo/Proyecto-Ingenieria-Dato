@@ -1,6 +1,7 @@
 from pydantic import Field, ConfigDict, BaseModel, field_validator
 from typing import Literal
 from datetime import datetime
+import pandas as pd
 
 class Medicamento(BaseModel):
 
@@ -70,3 +71,13 @@ class Medicamento(BaseModel):
     num_excipientes: int = Field(ge=0, 
                             description="Número de sustancias que se añaden a un fármaco para darle cuerpo, forma, sabor "
                                 + "o estabilidad, sin ningún efecto curativo por sí mismos")
+
+    url_foto_materiales: str | None
+
+    @field_validator("url_foto_materiales", mode='before')
+    @classmethod
+    def nulo_url(cls, value):
+        if pd.isna(value) or value =="" or value == '' or value == None:
+            return None
+        else:
+            return value

@@ -16,7 +16,6 @@ COLUMNAS_A_ELIMINAR = columnas_a_eliminar = [
     "cn",
     "Código Nacional",
     "url_html_ficha_tecnica",
-    "url_foto_materiales",
     "Precio de referencia",
     "requiere_receta",
     "triangulo_negro", 
@@ -194,6 +193,7 @@ def main(ruta=RUTA_INPUT):
         print(e, file=sys.stderr) 
         return 2
     exportar_df(df)
+    print("Transformación realizada")
     
     
     

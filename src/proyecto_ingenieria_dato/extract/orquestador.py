@@ -6,6 +6,7 @@ def main():
     preparar_dataset_medicamentos.main()
     web_scrapping.main()
     enriquecer_catalogo.main()
+    print("Extracción realizada")
 
 
 if __name__ == "__main__":

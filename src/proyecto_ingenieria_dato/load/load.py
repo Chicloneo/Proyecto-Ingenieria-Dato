@@ -120,9 +120,16 @@ def get_insert_query(df: pd.DataFrame) -> str:
     return insert_sql
 
 def get_rows(df: pd.DataFrame) -> list[tuple]:
-    '''Returns the rows of the dataframe in format to be used with cursor.executemany()'''
+    '''Returns the rows of the dataframe in format compatible with MySQL.
+    Convierte nulos a NULL de sql'''
 
-    rows = list(df.itertuples(index=False, name=None))
+    rows = []
+    for record in df.to_dict(orient="records"):
+        row = tuple(
+            None if pd.isna(value) else value.item() if hasattr(value, "item") else value
+            for value in record.values()
+        )
+        rows.append(row)
     return rows
 
 def load_to_mysql(df: pd.DataFrame, create: str, insert: str, rows: list[tuple]) -> None:
@@ -160,7 +167,9 @@ def load_to_mysql(df: pd.DataFrame, create: str, insert: str, rows: list[tuple])
 
 def main():
     df = read_data(CLUSTER_DATA_PATH)
-    df = add_image_urls(df, FULL_DATA_PATH)
+    #df = add_image_urls(df, FULL_DATA_PATH)
+    #Basta con mantener la columna de las urls desde el principio, y 
+    # hacer el kmeans sin dicha columna
     df = rename_columns(df)
 
     create_query = get_create_table_query()
