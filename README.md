@@ -37,7 +37,7 @@ docker compose up --build -d
 
 Compose construye la imagen de la aplicación, levanta MySQL y espera a que la
 base de datos esté disponible antes de iniciar la aplicación. Esta última
-arranca cron, que ejecuta el pipeline completo **una vez por minuto**.
+arranca cron, que ejecuta el pipeline completo **una vez al día a medianoche**.
 
 `--build -d` construye la imagen por primera vez (por ejemplo, si se han hecho cambios).
 
@@ -70,8 +70,9 @@ Con los servicios levantados, ejecuta el flujo completo dentro del contenedor:
 docker compose exec app uv run --no-sync python src/proyecto_ingenieria_dato/LosCaballas_migraña.py
 ```
 
-La aplicación ya lo ejecuta automáticamente cada minuto. Una ejecución manual
-puede coincidir con la programada; comprueba `logs/run.log` antes de lanzarla.
+La aplicación ya lo ejecuta automáticamente una vez al día a medianoche. Una
+ejecución manual puede coincidir con la programada; comprueba `logs/run.log`
+antes de lanzarla. Cada carga añade filas a MySQL sin vaciar la tabla, considerando la fecha.
 
 También se puede ejecutar una etapa concreta:
 
