@@ -21,10 +21,9 @@ is presented.
 
 ## Tableau dashboards
 
-Two Tableau dashboards read the MySQL views. One shows the full dataset and can be
-filtered, for example to generics only; the other shows a single medicine, and
-the selector changes which one. The selector also carries the map, which places
-the laboratories and highlights the medicine you pick.
+Three Tableau dashboards read the MySQL views. The first one shows the map of every laboratory shown in the dataset. The second one shows the full dataset and can be
+filtered, for example to generics only. And the third one shows a single medicine, and
+the selector changes which one. The selector and the map are connected.
 
 ![The map](imgs/tableau-map.png)
 
@@ -86,7 +85,7 @@ although Docker is not required. Every step is written to `logs/run.log`.
 
 ### Requirements
 
-- Docker Desktop (or Docker Engine) with Docker Compose.
+- Docker Desktop
 - To run the project outside Docker: Python 3.14 and [uv](https://docs.astral.sh/uv/).
 
 ### Configuration
@@ -99,19 +98,15 @@ SQL_USER=root
 SQL_PASSWORD=pick-a-password
 ```
 
-Compose uses `SQL_PASSWORD` to initialise the root password of the MySQL
-container. The application connects to the `db` service and to the
-`MUIAAp_2026` database, so `SQL_USER` has to be `root` with the current setup.
-
 ### Start everything with Docker
 
 ```bash
 docker compose up --build -d
 ```
 
-Compose builds the application image, starts MySQL, waits for its health check
+Compose builds the application image, starts MySQL,
 and then starts the application container, which launches cron. The pipeline
-runs once a day at midnight.
+runs once a day at midnight, but you can change it to your needs.
 
 Use `--build` the first time, or after changing dependencies or source files.
 
@@ -127,7 +122,7 @@ docker compose logs -f
 # Follow the pipeline log (also written to the host)
 tail -f logs/run.log
 
-# Stop the containers; MySQL data is kept
+# Stop the containers. MySQL data is kept
 docker compose down
 ```
 
@@ -165,19 +160,7 @@ Each stage depends on the files written by the previous one. To run only the
 transformation or the loading, make sure its input already exists in `data/`
 and that MySQL is running.
 
-### Local development and notebooks
-
-```bash
-uv sync
-```
-
-The notebooks are in `Notebooks/` and open from VS Code with the virtual
-environment created by uv. For the full pipeline, Docker is recommended: the
-database configuration points to the Compose service name `db`.
-
-## Technical details
-
-### Libraries
+## Libraries
 
 | Library | Used for |
 | --- | --- |
